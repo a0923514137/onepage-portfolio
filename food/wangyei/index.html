@@ -186,7 +186,7 @@ body.admin .admin-frame.selected{outline:4px solid #ffb020}
    var st=state[selected.dataset.adminId]=state[selected.dataset.adminId]||{};
    st.hidden=true; apply(selected); hint.textContent='已移除，按「確認儲存」才生效';
  };
- document.getElementById('adminConfirm').onclick=function(){save();window._adminSnapshot=JSON.stringify(state);hint.textContent='已確認儲存';};
+ document.getElementById('adminConfirm').onclick=function(){save();window._adminSnapshot=JSON.stringify(state);hint.textContent='已確認儲存';document.body.classList.remove('admin');bar.classList.remove('show');frames.forEach(function(x){x.classList.remove('selected')});selected=null;};
  document.getElementById('adminCancel').onclick=function(){
    if(window._adminSnapshot){state=JSON.parse(window._adminSnapshot);frames.forEach(apply);
    // restore srcs for images changed in preview
