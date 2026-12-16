@@ -81,73 +81,86 @@ footer .btn{background:#b03a2e;border-color:#b03a2e;color:#fff;border-radius:30p
 <div class="big">現在訂餐</div><a class="btn" href="https://lin.ee/8blCUTz" target="_blank" rel="noopener">LINE 訂餐</a></footer>
 <div class="bar"><a href="https://lin.ee/8blCUTz" target="_blank" rel="noopener">LINE 訂餐</a><a href="tel:+886422955305">打電話</a></div>
 
+
 <style>
 #adminBar{position:fixed;left:12px;right:12px;bottom:76px;z-index:99;background:#2b1a12;color:#fff;border-radius:16px;padding:14px 16px;display:none;box-shadow:0 16px 40px rgba(0,0,0,.35);font-size:14px}
 #adminBar.show{display:block}
 #adminBar button{background:#b03a2e;color:#fff;border:0;border-radius:8px;padding:8px 14px;margin:4px;cursor:pointer;font-weight:700}
 #adminBar button.ghost{background:#fff;color:#2b1a12}
 #adminBar input[type=range]{width:180px;vertical-align:middle}
-body.admin img{outline:3px dashed #b03a2e;outline-offset:2px;cursor:pointer}
-body.admin img.selected{outline:4px solid #ffb020}
+.admin-frame{overflow:hidden;position:relative;display:block}
+.admin-frame>img{width:100%!important;height:100%!important;object-fit:cover;display:block;transform-origin:center center}
+body.admin .admin-frame{outline:3px dashed #b03a2e;outline-offset:2px;cursor:grab}
+body.admin .admin-frame.selected{outline:4px solid #ffb020}
 #adminToggle{position:fixed;right:12px;bottom:76px;z-index:98;background:#2b1a12;color:#fff;border:0;border-radius:24px;padding:10px 16px;cursor:pointer;font-weight:700;opacity:.92}
 </style>
 <button id="adminToggle" type="button">管理員模式</button>
 <div id="adminBar">
-<div><b>管理員圖片調整</b>：點選任一圖片後，可換圖、縮放、拖曳位置。調整會存在這台裝置瀏覽器。</div>
+<div><b>管理員圖片調整</b>：框固定不動，點選圖片後調整框裡面的圖大小與位置。</div>
 <div style="margin-top:8px">
 <button id="adminUpload" type="button">上傳換圖</button>
 <button id="adminRemove" type="button" class="ghost">移除圖片</button>
 <button id="adminReset" type="button" class="ghost">還原全部</button>
-<label>縮放 <input id="adminZoom" type="range" min="50" max="250" value="100"></label>
+<label>圖縮放 <input id="adminZoom" type="range" min="50" max="300" value="100"></label>
 <span id="adminHint">尚未選圖</span>
 </div>
 <input id="adminFile" type="file" accept="image/*" hidden>
 </div>
 <script>
 (function(){
- var KEY='wangyei-image-admin-v1';
+ var KEY='wangyei-image-admin-v2';
  var imgs=[].slice.call(document.querySelectorAll('img'));
- imgs.forEach(function(img,i){img.dataset.adminId='img'+i; img.style.objectFit=img.style.objectFit||'cover';});
+ // wrap each img in fixed frame, transfer sizing class to frame
+ imgs.forEach(function(img,i){
+   img.dataset.adminId='img'+i;
+   var frame=document.createElement('span');
+   frame.className='admin-frame '+(img.className||'');
+   frame.dataset.adminId=img.dataset.adminId;
+   img.parentNode.insertBefore(frame,img);
+   frame.appendChild(img);
+   img.className='';
+ });
+ var frames=[].slice.call(document.querySelectorAll('.admin-frame'));
  var state={}; try{state=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
  function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){alert('圖片太大，瀏覽器存不下，請換小一點的圖')}}
- function apply(img){
-   var st=state[img.dataset.adminId]; if(!st)return;
+ function apply(frame){
+   var img=frame.querySelector('img'), st=state[frame.dataset.adminId]; if(!st)return;
    if(st.src)img.src=st.src;
-   if(st.hidden)img.style.visibility='hidden'; else img.style.visibility='';
-   var z=st.zoom||100, x=st.x||50, y=st.y||50;
-   img.style.objectPosition=x+'% '+y+'%';
-   img.style.transform='scale('+(z/100)+')';
+   img.style.visibility=st.hidden?'hidden':'';
+   var z=(st.zoom||100)/100, x=st.x||0, y=st.y||0;
+   img.style.transform='translate('+x+'%,'+y+'%) scale('+z+')';
  }
- imgs.forEach(apply);
+ frames.forEach(apply);
  var selected=null;
  var bar=document.getElementById('adminBar'),hint=document.getElementById('adminHint'),zoom=document.getElementById('adminZoom'),file=document.getElementById('adminFile');
  document.getElementById('adminToggle').onclick=function(){
    document.body.classList.toggle('admin'); bar.classList.toggle('show');
    hint.textContent=document.body.classList.contains('admin')?'點一張圖片開始調整':'';
  };
- imgs.forEach(function(img){
-   img.addEventListener('click',function(e){
+ frames.forEach(function(frame){
+   frame.addEventListener('click',function(e){
      if(!document.body.classList.contains('admin'))return;
      e.preventDefault(); e.stopPropagation();
-     imgs.forEach(function(x){x.classList.remove('selected')});
-     selected=img; img.classList.add('selected');
-     var st=state[img.dataset.adminId]||{};
+     frames.forEach(function(x){x.classList.remove('selected')});
+     selected=frame; frame.classList.add('selected');
+     var st=state[frame.dataset.adminId]||{};
      zoom.value=st.zoom||100;
-     hint.textContent='已選：'+(img.alt||'圖片')+'，拖曳可移位置';
-   });
+     hint.textContent='已選圖，拖曳移圖、滑桿縮放圖（框不動）';
+   },true);
    var drag=null;
-   img.addEventListener('pointerdown',function(e){
-     if(!document.body.classList.contains('admin')||selected!==img)return;
-     drag={x:e.clientX,y:e.clientY}; img.setPointerCapture(e.pointerId);
+   frame.addEventListener('pointerdown',function(e){
+     if(!document.body.classList.contains('admin')||selected!==frame)return;
+     drag={x:e.clientX,y:e.clientY,w:frame.clientWidth,h:frame.clientHeight};
+     frame.setPointerCapture(e.pointerId);
    });
-   img.addEventListener('pointermove',function(e){
+   frame.addEventListener('pointermove',function(e){
      if(!drag)return;
-     var st=state[img.dataset.adminId]=state[img.dataset.adminId]||{};
-     st.x=Math.max(0,Math.min(100,(st.x==null?50:st.x)+(e.clientX-drag.x)/3));
-     st.y=Math.max(0,Math.min(100,(st.y==null?50:st.y)+(e.clientY-drag.y)/3));
-     drag={x:e.clientX,y:e.clientY}; apply(img);
+     var st=state[frame.dataset.adminId]=state[frame.dataset.adminId]||{};
+     st.x=Math.max(-80,Math.min(80,(st.x||0)+(e.clientX-drag.x)/drag.w*100));
+     st.y=Math.max(-80,Math.min(80,(st.y||0)+(e.clientY-drag.y)/drag.h*100));
+     drag.x=e.clientX; drag.y=e.clientY; apply(frame);
    });
-   img.addEventListener('pointerup',function(){if(drag){drag=null;save()}});
+   frame.addEventListener('pointerup',function(){if(drag){drag=null;save()}});
  });
  zoom.oninput=function(){
    if(!selected){hint.textContent='先點一張圖片';return}
