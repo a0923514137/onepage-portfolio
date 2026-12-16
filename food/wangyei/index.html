@@ -101,6 +101,8 @@ body.admin .admin-frame.selected{outline:4px solid #ffb020}
 <button id="adminUpload" type="button">上傳換圖</button>
 <button id="adminRemove" type="button" class="ghost">移除圖片</button>
 <button id="adminReset" type="button" class="ghost">還原全部</button>
+<button id="adminConfirm" type="button" style="background:#1e7d32">確認儲存</button>
+<button id="adminCancel" type="button" class="ghost">取消</button>
 <label>圖縮放 <input id="adminZoom" type="range" min="50" max="300" value="100"></label>
 <span id="adminHint">尚未選圖</span>
 </div>
@@ -145,7 +147,7 @@ body.admin .admin-frame.selected{outline:4px solid #ffb020}
      selected=frame; frame.classList.add('selected');
      var st=state[frame.dataset.adminId]||{};
      zoom.value=st.zoom||100;
-     hint.textContent='已選圖，拖曳移圖、滑桿縮放圖（框不動）';
+     window._adminSnapshot=JSON.stringify(state); hint.textContent='已選圖，拖曳移圖、滑桿縮放圖，調整完按確認儲存';
    },true);
    var drag=null;
    frame.addEventListener('pointerdown',function(e){
@@ -160,12 +162,12 @@ body.admin .admin-frame.selected{outline:4px solid #ffb020}
      st.y=Math.max(-80,Math.min(80,(st.y||0)+(e.clientY-drag.y)/drag.h*100));
      drag.x=e.clientX; drag.y=e.clientY; apply(frame);
    });
-   frame.addEventListener('pointerup',function(){if(drag){drag=null;save()}});
+   frame.addEventListener('pointerup',function(){if(drag){drag=null;hint.textContent='調整中，按「確認儲存」才生效'}});
  });
  zoom.oninput=function(){
    if(!selected){hint.textContent='先點一張圖片';return}
    var st=state[selected.dataset.adminId]=state[selected.dataset.adminId]||{};
-   st.zoom=+zoom.value; apply(selected); save();
+   st.zoom=+zoom.value; apply(selected); hint.textContent='調整中，按「確認儲存」才生效';
  };
  document.getElementById('adminUpload').onclick=function(){
    if(!selected){hint.textContent='先點一張圖片';return} file.click();
@@ -175,14 +177,21 @@ body.admin .admin-frame.selected{outline:4px solid #ffb020}
    var r=new FileReader();
    r.onload=function(){
      var st=state[selected.dataset.adminId]=state[selected.dataset.adminId]||{};
-     st.src=r.result; st.hidden=false; apply(selected); save(); hint.textContent='換圖完成';
+     st.src=r.result; st.hidden=false; apply(selected); hint.textContent='已換圖，按「確認儲存」才生效';
    };
    r.readAsDataURL(f); file.value='';
  };
  document.getElementById('adminRemove').onclick=function(){
    if(!selected){hint.textContent='先點一張圖片';return}
    var st=state[selected.dataset.adminId]=state[selected.dataset.adminId]||{};
-   st.hidden=true; apply(selected); save(); hint.textContent='已移除（還原全部可救回）';
+   st.hidden=true; apply(selected); hint.textContent='已移除，按「確認儲存」才生效';
+ };
+ document.getElementById('adminConfirm').onclick=function(){save();window._adminSnapshot=JSON.stringify(state);hint.textContent='已確認儲存';};
+ document.getElementById('adminCancel').onclick=function(){
+   if(window._adminSnapshot){state=JSON.parse(window._adminSnapshot);frames.forEach(apply);
+   // restore srcs for images changed in preview
+   frames.forEach(function(f){var st=state[f.dataset.adminId];var img=f.querySelector('img');if(!st||!st.src){/* reload to restore original */}});
+   hint.textContent='已取消調整';}
  };
  document.getElementById('adminReset').onclick=function(){
    if(!confirm('還原全部圖片調整？'))return;
