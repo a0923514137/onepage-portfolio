@@ -1,53 +1,168 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>創作者課程頁樣板</title><style>
-*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans TC","PingFang TC",sans-serif;color:#4a3a30;background:#fff;line-height:1.8}
-.demo{background:#4a3a30;color:#e6efe9;text-align:center;font-size:12px;letter-spacing:.12em;padding:7px}
-header{display:flex;align-items:center;justify-content:center;gap:20px;padding:14px 20px;border-bottom:1px solid #eadfce;background:#fff}
-header nav{display:flex;gap:34px}header nav a{color:#3d5a4a;text-decoration:none;font-size:14px;letter-spacing:.1em}
-header nav a:first-child{color:#a9714b;font-weight:700}
-header .logo{width:104px;height:104px;object-fit:cover;border-radius:50%;margin:-8px 10px -34px;box-shadow:0 10px 26px rgba(30,61,47,.25);z-index:2}
-.hero{background:linear-gradient(180deg,#f6efe6,#fdfaf2);display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:30px;padding:70px 6vw 60px}
-.hero img.main{width:100%;object-position:center 78%;border-radius:20px;box-shadow:0 24px 50px rgba(30,61,47,.25)}
-.pledge{letter-spacing:.3em;font-size:13px;color:#3d5a4a;font-weight:700}
-.hero h1{font-family:"Noto Serif TC",serif;font-size:clamp(38px,6vw,58px);color:#a9714b;margin:8px 0;line-height:1.25}
-.hero p{color:#4c6558;max-width:470px}
-.btn{display:inline-block;border:2px solid #a9714b;color:#4a3a30;text-decoration:none;padding:13px 36px;border-radius:8px;font-weight:700;margin-top:18px;background:rgba(255,255,255,.65)}
-.trust{display:flex;gap:24px;margin-top:28px;font-size:13px;color:#6b8578;flex-wrap:wrap}
-.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
-section{padding:52px 0;text-align:center}
-h2{font-family:"Noto Serif TC",serif;font-size:34px;margin:0}
-.sub{color:#6b8578;max-width:640px;margin:12px auto 0}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:48px}
-.prod{text-decoration:none;color:inherit}
-.prod img{width:100%;aspect-ratio:1;object-fit:cover;object-position:center 75%;border-radius:16px}
-.badges{display:flex;justify-content:center;gap:16px;font-size:12px;color:#7d9a88;margin-top:16px;flex-wrap:wrap}
-.prod h3{margin:10px 0 4px;font-size:21px}
-.prod p{color:#6b8578;margin:0 auto 16px;font-size:14px;max-width:310px}
-.outline{border:1px solid #a9714b;color:#4a3a30;padding:9px 24px;border-radius:6px;font-size:14px}
-.recipes{background:#f2f5f1}
-.circles{display:flex;justify-content:center;gap:26px;flex-wrap:wrap;margin-top:48px}
-.circle{text-decoration:none;color:#4a3a30;text-align:center}
-.circle img{width:59px;height:59px;object-fit:cover;object-position:center 70%;border-radius:50%;border:5px solid #fff;box-shadow:0 12px 30px rgba(0,0,0,.14);display:block}
-.circle span{display:block;font-weight:700;margin-top:16px}
-.circle b{display:inline-block;margin-top:8px;border:1px solid #a9714b;color:#a9714b;padding:4px 18px;border-radius:6px;font-size:12px}
-details{background:#fff;border:1px solid #eadfce;border-radius:14px;padding:18px 24px;margin:12px auto 0;max-width:760px;text-align:left}
-summary{font-weight:700;cursor:pointer}details p{color:#4c6558;margin:8px 0 0}
-.notice{background:#fff;border:1px solid #eadfce;border-radius:18px;padding:34px;max-width:760px;margin:36px auto 0;text-align:left}
-.notice p{color:#4c6558;margin:6px 0}
-footer{background:#4a3a30;color:#dbe7de;text-align:center;padding:56px 22px 120px}
-footer .badges{color:#a9c2b2;font-size:13px;letter-spacing:.12em;margin:0 0 30px}
-footer .big{font-family:"Noto Serif TC",serif;font-size:40px;color:#fff}
-footer .btn{background:#a9714b;border-color:#a9714b;color:#fff;border-radius:30px}
-.bar{position:fixed;left:0;right:0;bottom:0;display:flex;background:#a9714b}
-.bar a{flex:1;text-align:center;color:#fff;text-decoration:none;padding:15px 0;font-weight:700}
-@media(max-width:820px){header nav{display:none}.hero{grid-template-columns:1fr;text-align:center;padding-top:56px}.hero p{margin:0 auto}.trust{justify-content:center}.grid3{grid-template-columns:1fr}}
-.menu-card{background:#fff8ee;border:1px solid #ead9bd;border-radius:18px;padding:34px 26px;text-align:center}.hero-text{background:#1e3a5f;color:#fff;border-radius:24px;padding:60px 40px;text-align:center}.hero-text h2{color:#f5d98b;font-size:44px;margin:0 0 14px}</style></head><body>
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>創作者課程頁樣板</title>
+<meta name="description" content="創作者課程頁樣板：課程大綱、學員見證、報名導LINE，示範樣板非特定店家。">
+<meta property="og:title" content="創作者課程頁樣板"><meta property="og:description" content="短影音爆紅後，報名頁3天交件">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#16283c;--mut:#47617a;--acc:#c2410c;--deep:#1e3a5f;--btn:#1e3a5f;--s1:#f2f7fb;--s2:#dbeafe;--s3:#d9f0e6;--s4:#ffe8d9;--pillbg:#bfdbfe;--pilltx:#1e3a5f;--gold:#f5d98b}
+html{scroll-behavior:smooth}
+body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:var(--s1);color:var(--ink);line-height:1.85;padding-bottom:64px;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.serif{font-family:"Noto Serif TC","Songti TC","PMingLiU",serif}
+.demo{background:var(--deep);color:#fff;text-align:center;font-size:12px;letter-spacing:.12em;padding:7px 12px;position:relative;z-index:95}
+nav{position:sticky;top:0;z-index:80;background:rgba(242,247,251,.97);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:10px 4vw;min-height:92px}
+nav .links{display:flex;gap:32px;font-size:16px;font-weight:700}
+nav .links.r{justify-content:flex-end}
+nav a:hover{color:var(--acc)}
+.logo{width:150px;height:150px;object-fit:cover;border-radius:50%;background:#fff;border:3px solid #fff;box-shadow:0 12px 30px rgba(0,0,0,.24);margin:-30px 0 -72px;position:relative;z-index:90}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;background:linear-gradient(115deg,#e8f2fa 0%,#dbeafe 55%,#c7e3f5 100%);min-height:660px;overflow:hidden}
+.arch{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:10px;background:radial-gradient(circle at 30% 20%,#2b5a8a,#1e3a5f 62%,#122740);color:#fff;border-radius:0 46% 54% 0/0 52% 48% 0;min-height:660px;padding:110px 12% 70px 6vw;overflow:hidden}
+.arch::after{content:"";position:absolute;width:340px;height:340px;border:2px solid rgba(255,255,255,.28);border-radius:50%;right:-120px;top:-110px}
+.arch .board-eyebrow{letter-spacing:.3em;font-size:13px;font-weight:800;color:var(--gold)}
+.arch .board-big{font-size:clamp(44px,5.4vw,72px);line-height:1.2;font-weight:900}
+.arch .board-lines{font-size:clamp(17px,2vw,22px);font-weight:700;line-height:2}
+.arch .board-price{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:14px;position:relative;z-index:1}
+.arch .board-price span{background:#fff;color:var(--deep);font-weight:900;border-radius:999px;padding:7px 20px}
+.tag{position:absolute;left:22px;bottom:22px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;padding:5px 14px;border-radius:999px;z-index:2}
+.herotxt{display:flex;flex-direction:column;justify-content:center;padding:120px 7vw 80px 4.5vw}
+.eyebrow{color:var(--acc);font-weight:800;letter-spacing:.22em;font-size:14px;margin-bottom:18px}
+h1{font-size:clamp(42px,5.2vw,66px);line-height:1.28;font-weight:900;letter-spacing:.02em}
+.sub{color:var(--mut);margin:24px 0 8px;font-size:18px;line-height:2}
+.hours{margin:20px 0 30px;font-weight:700;font-size:17px;line-height:1.9}
+.hours span{color:var(--acc)}
+.btn{display:inline-block;align-self:flex-start;background:var(--btn);color:#fff;font-weight:800;padding:15px 38px;border-radius:999px;font-size:17px;border:0;cursor:pointer;font-family:inherit;box-shadow:0 8px 20px rgba(0,0,0,.22)}
+.btn:hover{filter:brightness(1.1)}
+.trust{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px;font-size:14px;font-weight:700;color:var(--mut)}
+.trust span{background:rgba(255,255,255,.72);border-radius:999px;padding:4px 14px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.quicksec{background:var(--s1);padding:66px 0 8px}
+.quick{display:flex;justify-content:center;gap:clamp(18px,6vw,72px);flex-wrap:wrap;text-align:center}
+.quick .qc{width:116px;height:116px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:23px;font-weight:900;margin:0 auto 10px;transition:transform .2s;color:var(--deep)}
+.quick a:hover .qc{transform:translateY(-4px)}
+.q1{background:#bfdbfe}.q2{background:#a7e8d0}.q3{background:#fed7aa}.q4{background:#dbeafe}
+.quick small{color:var(--mut);font-size:15px;font-weight:600}
+section{padding:92px 0;position:relative}
+.bg1{background:var(--s1)}.bg2{background:var(--s2)}.bg3{background:var(--s3)}.bg4{background:var(--s4)}
+.arc-sec::before{content:"";position:absolute;top:-26px;left:-4%;width:108%;height:52px;background:inherit;border-radius:50%;z-index:0}
+.arc-sec .wrap{position:relative;z-index:1}
+h2{text-align:center;font-size:clamp(28px,3.6vw,40px);font-weight:900}
+.lead{text-align:center;color:var(--mut);margin:18px auto 54px;max-width:720px;font-size:17px}
+.eyebrow-c{text-align:center;color:var(--acc);font-weight:800;letter-spacing:.24em;font-size:14px;margin-bottom:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:42px}
+.card{display:block;text-align:center;background:rgba(255,255,255,.66);border-radius:999px 999px 24px 24px;padding:0 22px 30px;box-shadow:0 12px 28px rgba(0,0,0,.08)}
+.cardvisual{height:190px;margin:0 -22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#fff;border-radius:999px 999px 22px 22px;background:linear-gradient(150deg,#2b5a8a,#1e3a5f)}
+.card:nth-child(2) .cardvisual{background:linear-gradient(150deg,#0f766e,#134e4a)}
+.card:nth-child(3) .cardvisual{background:linear-gradient(150deg,#ea580c,#9a3412)}
+.cardvisual .cv-big{font-size:40px;font-weight:900;line-height:1.25;padding:0 18px}
+.cardvisual .cv-small{font-weight:800;letter-spacing:.14em;font-size:14px;color:var(--gold)}
+.pill{display:inline-block;background:var(--pillbg);color:var(--pilltx);font-size:13px;font-weight:800;padding:4px 16px;border-radius:999px;margin:20px 0 8px}
+.card h3{font-size:22px}
+.card p{color:var(--mut);font-size:15px;margin:8px 0 10px}
+.price{font-size:30px;font-weight:900;color:var(--acc)}
+.more{color:var(--btn);font-weight:800}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin:10px 0 8px;text-align:center}
+.num{width:64px;height:64px;border-radius:50%;background:var(--acc);color:#fff;font-weight:900;font-size:19px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;box-shadow:0 8px 18px rgba(0,0,0,.2)}
+.steps h3{font-size:20px;margin-bottom:6px}
+.steps p{color:var(--mut);font-size:15px}
+.note{text-align:center;color:var(--mut);margin-top:26px;font-weight:600}
+.quote{max-width:780px;margin:44px auto 0;background:#fff;border-radius:26px;padding:34px;box-shadow:0 14px 34px rgba(0,0,0,.10)}
+.quote label{display:block;font-weight:800;margin-bottom:12px;text-align:center}
+.quote textarea{width:100%;min-height:178px;border:1px solid #ddd;border-radius:16px;background:var(--s1);color:var(--ink);font:inherit;line-height:1.9;padding:18px 20px;resize:vertical}
+.quote .row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.quote .btn{align-self:auto}
+.btn2{display:inline-block;background:transparent;color:var(--btn);border:2px solid var(--btn);font-weight:800;padding:13px 32px;border-radius:999px;font-size:16px;cursor:pointer;font-family:inherit}
+#copyMsg{display:block;text-align:center;color:var(--btn);font-weight:800;min-height:28px;margin-top:12px}
+.circles{display:flex;justify-content:center;gap:clamp(20px,5vw,52px);flex-wrap:wrap}
+.circles a{text-align:center;font-weight:800;font-size:17px;max-width:170px}
+.circles .pick{width:152px;height:152px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;margin:0 auto 12px;border:5px solid #fff;box-shadow:0 10px 24px rgba(0,0,0,.18);transition:transform .2s;color:var(--deep);padding:14px}
+.circles a:hover .pick{transform:scale(1.04)}
+.circles .pick b{font-size:19px;line-height:1.4}
+.circles .pick small{font-weight:800;color:var(--acc)}
+.p1{background:#bfdbfe}.p2{background:#a7e8d0}.p3{background:#fed7aa}.p4{background:#dbeafe}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:880px;margin:0 auto}
+.info div{background:#fff;border-radius:18px;padding:20px 24px;box-shadow:0 6px 16px rgba(0,0,0,.06)}
+.info b{color:var(--acc);display:block;margin-bottom:4px}
+.faq{max-width:840px;margin:0 auto}
+details{background:#fff;border-left:6px solid var(--pillbg);border-radius:16px;padding:20px 26px;margin-bottom:14px}
+summary{font-weight:800;cursor:pointer;font-size:17px}
+details p{color:var(--mut);margin-top:8px}
+footer{background:var(--deep);color:#fff;padding:56px 20px 40px;text-align:center}
+footer .fname{font-size:28px;font-weight:900;margin-bottom:12px}
+footer a{text-decoration:underline;text-underline-offset:3px}
+footer .small{font-size:13px;opacity:.85;margin-top:22px;line-height:1.8}
+.fixedbar{position:fixed;left:0;right:0;bottom:0;z-index:95;display:grid;grid-template-columns:1fr;background:#fff;border-top:1px solid #e5ddd2;box-shadow:0 -3px 14px rgba(0,0,0,.12)}
+.fixedbar a{text-align:center;padding:15px 4px;font-weight:900;font-size:16px}
+.fixedbar a:first-child{background:var(--btn);color:#fff}
+@media(max-width:860px){
+ nav .links{display:none}nav{grid-template-columns:1fr;justify-items:center;min-height:76px;padding:6px}
+ .logo{width:122px;height:122px;margin:-22px 0 -56px}
+ .hero{grid-template-columns:1fr;min-height:0}
+ .arch{min-height:440px;border-radius:0 0 50% 50%/0 0 46px 46px;padding:92px 26px 64px}
+ .herotxt{padding:54px 26px 66px;text-align:center;align-items:center}
+ .btn{align-self:center}.trust{justify-content:center}
+ .quick{gap:16px}.quick .qc{width:76px;height:76px;font-size:19px}.quick small{font-size:13px}
+ section{padding:64px 0}
+ .grid3,.steps,.info{grid-template-columns:1fr}
+ .circles .pick{width:128px;height:128px}
+ .quote{padding:24px 18px}
+}
+</style></head><body>
 <div class="demo">示範樣板｜客群版型展示，非特定店家</div>
-<header><nav><a href="#">首頁</a><a href="#main">內容</a></nav><img class="logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNjAwIj48Y2lyY2xlIGN4PSIzMDAiIGN5PSIzMDAiIHI9IjI4MCIgZmlsbD0iIzFlM2E1ZiIvPjx0ZXh0IHg9IjMwMCIgeT0iMjkwIiBmb250LXNpemU9IjkwIiBmaWxsPSIjZmZmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2VyaWYiIGZvbnQtd2VpZ2h0PSJib2xkIj7oqrLnqIvpoIE8L3RleHQ+PHRleHQgeD0iMzAwIiB5PSIzOTAiIGZvbnQtc2l6ZT0iNTIiIGZpbGw9IiNmNWQ5OGIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzZXJpZiI+5qW16YCf5LiK57eaPC90ZXh0Pjwvc3ZnPg==" alt="創作者課程頁樣板"><nav><a href="#faq">常見問題</a><a href="https://lin.ee/oFieyYk" target="_blank" rel="noopener">LINE 諮詢</a></nav></header>
-<div class="wrap" style="padding-top:36px"><div class="hero-text"><h2>3天極速交件</h2><p>短影音爆紅後急需賣課頁面：課程大綱、學員見證、報名表單導LINE，3天交件。</p><a class="btn" href="https://lin.ee/oFieyYk" target="_blank" rel="noopener">LINE 諮詢製作 ›</a></div></div>
-<div class="wrap"><section id="main"><h2>版型內容</h2><div class="grid3"><div class="menu-card"><h3>課程大綱</h3><p>一頁講清楚學什麼、適合誰</p></div><div class="menu-card"><h3>學員見證</h3><p>真實回饋放前面，建立信任</p></div><div class="menu-card"><h3>立即報名</h3><p>表單填完導LINE確認，不漏單</p></div></div></section>
-<section id="faq"><h2>常見問題</h2><details><summary>多久交件？</summary><p>標準版3-5天，含1-2次微調。</p></details><details><summary>價格？</summary><p>前20家種子價NT$2,999，正式NT$8,999起。</p></details></section></div>
-<footer><div class="big">現在諮詢</div><a class="btn" href="https://lin.ee/oFieyYk" target="_blank" rel="noopener">LINE 諮詢</a></footer>
-<div class="bar"><a href="https://lin.ee/oFieyYk" target="_blank" rel="noopener">LINE 諮詢</a></div>
+<nav><div class="links"><a href="#main">版型內容</a><a href="#picks">課程精選</a></div>
+<img class="logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MDAiIGhlaWdodD0iNjAwIj48Y2lyY2xlIGN4PSIzMDAiIGN5PSIzMDAiIHI9IjI4MCIgZmlsbD0iIzFlM2E1ZiIvPjx0ZXh0IHg9IjMwMCIgeT0iMjkwIiBmb250LXNpemU9IjkwIiBmaWxsPSIjZmZmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2VyaWYiIGZvbnQtd2VpZ2h0PSJib2xkIj7oqrLnqIvpoIE8L3RleHQ+PHRleHQgeD0iMzAwIiB5PSIzOTAiIGZvbnQtc2l6ZT0iNTIiIGZpbGw9IiNmNWQ5OGIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzZXJpZiI+5qW16YCf5LiK57eaPC90ZXh0Pjwvc3ZnPg==" alt="創作者課程頁樣板">
+<div class="links r"><a href="#faq">常見問題</a><a href="#order">詢問格式</a></div></nav>
+<header class="hero">
+<div class="arch"><p class="board-eyebrow">爆紅之後呢</p><p class="board-big serif">報名<br>別漏接</p><p class="board-lines">課程大綱・學員見證<br>報名導 LINE</p><div class="board-price"><span>範本示範</span><span>非特定店家</span></div><span class="tag">示範樣板・文字排版，非課程照片</span></div>
+<div class="herotxt">
+<p class="eyebrow">創作者　課程頁版型</p>
+<h1 class="serif">流量來了，<br>報名接得住。</h1>
+<p class="sub">短影音爆紅後急需賣課頁面，一頁講清楚學什麼。<br>課程大綱、學員見證、報名表單導 LINE。</p>
+<p class="hours">課程頁 3 天交件<br><span>前 20 家種子價 NT$2,999</span>　｜　正式 NT$8,999 起</p>
+<a class="btn" href="https://lin.ee/oFieyYk" target="_blank" rel="noopener">LINE 諮詢製作 ›</a>
+<div class="trust"><span>課程大綱</span><span>學員見證</span><span>立即報名</span></div>
+</div></header>
+<div class="quicksec"><div class="wrap"><div class="quick"><a href="#main"><span class="qc q1">大綱</span><small>學什麼</small></a><a href="#picks"><span class="qc q2">課程</span><small>具名精選</small></a><a href="#order"><span class="qc q3">報名</span><small>複製格式</small></a><a href="#faq"><span class="qc q4">價格</span><small>種子價</small></a></div></div></div>
+<section class="bg1" id="main"><div class="wrap">
+<p class="eyebrow-c">課程大綱・學員見證・立即報名</p><h2 class="serif">想學的人，一頁看懂</h2><p class="lead">這是版型示範：課程名稱與內容位置先排好，正式版換成創作者確認的課程資訊。</p>
+<div class="grid3"><a class="card" href="#order"><span class="cardvisual"><span class="cv-small">清楚</span><span class="cv-big serif">課程<br>大綱</span></span><span class="pill">示範・大綱</span><h3>先講清楚學什麼</h3><p>一頁講清楚學什麼、適合誰，不用私訊解釋半天。</p><span class="more">詢問這種版型 ›</span></a><a class="card" href="#order"><span class="cardvisual"><span class="cv-small">信任</span><span class="cv-big serif">學員<br>見證</span></span><span class="pill">示範・見證</span><h3>信任放前面</h3><p>真實回饋放前面，建立信任再談報名。</p><span class="more">詢問這種版型 ›</span></a><a class="card" href="#order"><span class="cardvisual"><span class="cv-small">導 LINE</span><span class="cv-big serif">立即<br>報名</span></span><span class="pill">示範・報名</span><h3>填完不漏單</h3><p>表單填完導 LINE 確認，不漏單。</p><span class="more">詢問這種版型 ›</span></a></div></div></section>
+<section class="bg2 arc-sec" id="order"><div class="wrap">
+<p class="eyebrow-c">詢問格式</p><h2 class="serif">傳一次，課程需求說清楚</h2><p class="lead">想做這種課程頁，照格式傳 LINE，交件與報價一次回覆。</p>
+<div class="steps"><div><div class="num">01</div><h3>說課程</h3><p>課程主題＋適合誰，先讓我們抓到重點。</p></div><div><div class="num">02</div><h3>說素材</h3><p>想放的大綱與學員見證，先整理出來。</p></div><div><div class="num">03</div><h3>確認上線</h3><p>報名導 LINE 方式與希望上線時間，一次確認。</p></div></div>
+<p class="note">課程頁 3 天交件；標準版 3-5 天，含 1-2 次微調。</p>
+<div class="quote"><label for="quoteText">詢問文字可以直接改，複製後貼到 LINE</label>
+<textarea id="quoteText">你好，我想做創作者課程頁：
+課程主題：（　）
+適合誰：（　）
+想放的內容：（課程大綱／學員見證）
+報名方式：（表單填完導 LINE 確認）
+想了解：（前20家種子價 NT$2,999／正式 NT$8,999 起）
+希望上線時間：（　）</textarea>
+<div class="row"><button class="btn" type="button" id="copyBtn">複製詢問內容</button><a class="btn2" href="https://lin.ee/oFieyYk" target="_blank" rel="noopener">開啟 LINE ↗</a></div>
+<span id="copyMsg" role="status" aria-live="polite"></span></div>
+</div></section>
+<section class="bg3 arc-sec" id="picks"><div class="wrap">
+<p class="eyebrow-c">具名精選（範例）</p><h2 class="serif">課程這樣排，學員好選</h2><p class="lead">以下為範例課程名示範，正式版換成創作者自己的課程名稱。</p>
+<div class="circles"><a href="#order"><span class="pick p1"><b>範例・新手入門課</b><small>示範</small></span>範例・新手入門課</a><a href="#order"><span class="pick p2"><b>範例・實作工作坊</b><small>示範</small></span>範例・實作工作坊</a><a href="#order"><span class="pick p3"><b>範例・進階陪跑</b><small>示範</small></span>範例・進階陪跑</a><a href="#order"><span class="pick p4"><b>範例・學員見證</b><small>示範</small></span>範例・學員見證</a></div></div></section>
+<section class="bg4 arc-sec" id="notice"><div class="wrap">
+<h2 class="serif">版型資訊</h2><p class="lead">這是客群版型展示，非特定店家；正式版內容待創作者確認。</p>
+<div class="info"><div><b>交件</b>課程頁 3 天交件；標準版 3-5 天，含 1-2 次微調</div><div><b>價格</b>前 20 家種子價 NT$2,999，正式 NT$8,999 起</div><div><b>報名方式</b>表單填完導 LINE 確認，不漏單</div><div><b>諮詢</b><a href="https://lin.ee/oFieyYk" target="_blank" rel="noopener">LINE 諮詢製作</a></div></div></div></section>
+<section class="bg1 arc-sec" id="faq"><div class="wrap">
+<h2 class="serif">常見問題</h2><p class="lead">先看完，再傳 LINE，少來回問幾次。</p>
+<div class="faq"><details><summary>多久交件？</summary><p>標準版 3-5 天，含 1-2 次微調；課程頁主打 3 天交件。</p></details><details><summary>價格？</summary><p>前 20 家種子價 NT$2,999，正式 NT$8,999 起。</p></details><details><summary>這是某位創作者的課程頁嗎？</summary><p>不是，這是創作者客群的示範樣板，非特定店家；正式版換成創作者確認的課程大綱與見證。</p></details><details><summary>學員怎麼報名？</summary><p>版型設計為表單填完導 LINE 確認，不漏單。</p></details></div></div></section>
+<footer><p class="fname serif">創作者課程頁樣板</p><p>課程頁 3 天交件・前 20 家種子價 NT$2,999・正式 NT$8,999 起<br><a href="https://lin.ee/oFieyYk" target="_blank" rel="noopener">LINE 諮詢製作</a></p>
+<p class="small">示範樣板，客群版型展示，非特定店家。範例課程名僅供版型示範。<br>三明治大叔一頁式網站設計示範。</p></footer>
+<div class="fixedbar"><a href="https://lin.ee/oFieyYk" target="_blank" rel="noopener">LINE 諮詢</a></div>
+<script>
+document.getElementById('copyBtn').addEventListener('click',async function(){
+ var ta=document.getElementById('quoteText'),msg=document.getElementById('copyMsg');
+ try{await navigator.clipboard.writeText(ta.value);msg.textContent='已複製，貼到 LINE 傳出就可以。';}
+ catch(e){ta.focus();ta.select();
+  try{document.execCommand('copy');msg.textContent='已複製，貼到 LINE 傳出就可以。';}
+  catch(e2){msg.textContent='複製失敗，文字已幫你選取，請長按或按 Ctrl+C 複製。';}}
+});
+</script>
 <style>
 #adminBar{position:fixed;left:12px;right:12px;bottom:76px;z-index:99;background:#2b1a12;color:#fff;border-radius:16px;padding:14px 16px;display:none;box-shadow:0 16px 40px rgba(0,0,0,.35);font-size:14px}
 #adminBar.show{display:block}
@@ -164,4 +279,5 @@ body.admin .admin-frame.selected{outline:4px solid #ffb020}
    localStorage.removeItem(KEY); location.reload();
  };
 })();
-</script></body></html>
+</script>
+</body></html>
