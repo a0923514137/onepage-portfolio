@@ -130,7 +130,7 @@ const photo=(src,alt)=>`<button class="photo" onclick="zoom(this.firstChild.src)
 const editing=new URLSearchParams(location.search).get('edit')==='1', key='moli-v3-featured-1';
 const choices=[...PRODUCTS.filter(p=>p.public),{legacy_index:100,name:'10入牛嘎餅禮盒',image_url:'img/43.webp'}];
 const featuredItem=n=>choices.find(x=>x.legacy_index===n);
-const defaults=()=>[39,38,100,7].map(id=>({id}));
+const defaults=()=>[39,38,24,7].map(id=>({id}));
 let picks=defaults();
 if(editing)try{let v=JSON.parse(localStorage.getItem(key));if(v?.length===4&&v.every(a=>featuredItem(a.id)&&(!a.src||/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(a.src))))picks=v}catch{}
 const label=p=>({39:'水果冰粽',38:'12入牛嘎餅＋4入堅果塔禮盒',7:'雙層豪華禮盒'})[p.legacy_index]||p.name;
