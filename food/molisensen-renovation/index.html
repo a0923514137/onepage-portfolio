@@ -41,6 +41,8 @@ section{padding:44px 0}.sec-head{text-align:center;margin-bottom:24px}.sec-head 
 .price{color:var(--rose-d);font-weight:800;font-size:20px}.price s{color:var(--muted);font-weight:400;font-size:15px;margin-right:8px}
 .timeline{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .timeline div{background:#fff;border:1px solid #ead9c8;border-radius:18px;padding:20px}
+.award-history{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}.award-history>div{display:flex;flex-direction:column;gap:8px}.award-history h3{margin:0;font-size:clamp(17px,1.7vw,23px);line-height:1.45}.award-history p{margin:0;line-height:1.7}.award-year{font-weight:700;letter-spacing:.05em;color:var(--rose-d);font-size:24px}.award-level{font-weight:700;color:var(--brown)}.award-proof{color:var(--rose-d);text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:3px 0}.award-history .btn{padding:8px 18px;font-size:14px}.award-history p:last-child{margin-top:auto}
+@media(max-width:820px){.award-history{grid-template-columns:1fr}}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .card{background:#fff;border:1px solid #f0e2d2;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
 .card .ph{aspect-ratio:1;background:var(--rose);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:14px;text-align:center;padding:12px}
@@ -126,23 +128,24 @@ function home(){
  const zongzi=PRODUCTS.find(p=>p.legacy_index===39);
  return `
  <div class="wrap"><section class="hero">
-  <div><p class="kicker">2027 台中十大伴手禮・文創特色組首獎</p>
+  <div><p class="kicker">2027 台中十大伴手禮・特色文創組首獎</p>
   <h1>首獎水果冰粽，<br>把媽媽的愛做進甜點裡</h1>
   <p>茉莉森森以水果冰粽拿下 2027 台中十大伴手禮首獎。手工牛嘎餅、養生堅果塔接單新鮮製作，低糖配方，送禮自用都安心。</p>
   <p><a class="btn" href="${purl(zongzi)}">看首獎商品</a> <a class="btn ghost" href="#/shop">逛商品商城</a></p>
   <div class="badges"><span>2027 台中十大伴手禮首獎</span><span>接單新鮮製作</span><span>低糖配方</span></div></div>
   <img src="https://image.bvshop.tw/319/product/319_69fb139ae598a.png.webp" alt="茉莉森森首獎水果冰粽特寫">
  </section></div>
- <section class="award" id="award"><div class="wrap"><div class="sec-head"><h2>2027 台中十大伴手禮首獎專區</h2><p>文創特色組首獎・得獎商品：水果冰粽</p></div>
+ <section class="award" id="award"><div class="wrap"><div class="sec-head"><h2>2027 台中十大伴手禮首獎專區</h2><p>特色文創組首獎・得獎商品：水果冰粽</p></div>
  <div class="award-grid"><img src="https://image.bvshop.tw/319/product/319_6a0ee0ac44c55.png.webp" alt="水果冰粽禮盒">
  <div><h3>節日限定・QQ水果冰粽</h3><p>當季新鮮水果與椰果 QQ 蒟蒻，無防腐劑，冷藏保存。季節限定，供應期間與取貨日請洽 LINE。</p>
  <p class="price">${money(zongzi.price_sale_twd)}</p>
  <p><a class="btn" href="${purl(zongzi)}">看首獎商品</a></p></div></div>
  <div class="award-grid" style="margin-top:22px"><div class="reserve">頒獎照片位置預留</div><div class="reserve">獎盃與正式標章位置預留</div></div>
  </div></section>
- <section><div class="wrap"><div class="sec-head"><h2>歷年得獎事蹟</h2></div><div class="timeline">
- <div><h3>2027 台中十大伴手禮</h3><p>文創特色組首獎，水果冰粽。</p></div>
- <div><h3>2025 台中十大創新品牌</h3><p>舊站得獎事蹟頁紀錄。</p></div>
+ <section><div class="wrap"><div class="sec-head"><h2>歷年得獎事蹟</h2><p>2025、2026 年連續獲選臺中十大新創之星，2027 年榮獲臺中市十大伴手禮首獎。</p></div><div class="timeline award-history">
+ <div><span class="award-year">2027</span><h3>第十八屆臺中市十大伴手禮</h3><p class="award-level">特色文創組首獎</p><p>得獎商品｜水果冰粽</p><p>傳統粽形結合當季水果，展現台灣水果與手作甜點的創意。</p><p><a class="award-proof" href="https://www.idipc.org.tw/gift/pG" target="_blank" rel="noopener noreferrer">主辦單位官方得獎名單 ↗</a><br><a class="award-proof" href="https://www.taichung.gov.tw/3431475/post" target="_blank" rel="noopener noreferrer">臺中市政府頒獎新聞 ↗</a><br><a class="award-proof" href="https://www.idipc.org.tw/gift/recommend/9PV" target="_blank" rel="noopener noreferrer">官方品牌與商品介紹 ↗</a></p><p><a class="btn ghost" href="${purl(zongzi)}">查看得獎商品</a></p></div>
+ <div><span class="award-year">2026</span><h3>臺中青年創業品牌－十大新創之星</h3><p class="award-level">食品類・新食力標章</p><p>得獎商品｜手工牛嘎餅－香辣小魚乾花生</p><p>將小魚乾、花生的鹹香與牛嘎餅手作技藝結合。</p><p><a class="award-proof" href="https://www.taichung.gov.tw/3394785/post" target="_blank" rel="noopener noreferrer">臺中市政府頒獎新聞 ↗</a><br><a class="award-proof" href="https://www.tcdream.taichung.gov.tw/1209421/2775452/2079518/2079521/3369609" target="_blank" rel="noopener noreferrer">官方獲選名單 ↗</a></p><p><a class="btn ghost" href="${purl(PRODUCTS.find(p=>p.legacy_id==='PD65acd0a2edc53'))}">查看得獎商品</a></p></div>
+ <div><span class="award-year">2025</span><h3>臺中青年創業品牌－十大新創之星</h3><p class="award-level">食品類・新食力標章</p><p>得獎商品｜手工牛軋餅豪華禮盒組</p><p>以手工製作的伴手禮組合獲得市府肯定。</p><p><a class="award-proof" href="https://www.taichung.gov.tw/3121590/post" target="_blank" rel="noopener noreferrer">臺中市政府官方獲獎報導 ↗</a></p></div>
  </div></div></section>
  <section><div class="wrap"><div class="sec-head"><h2>人氣熱銷商品</h2></div>${grid(hot)}
  <p style="text-align:center;margin-top:24px"><a class="btn" href="#/shop">看全部 39 項商品</a></p></div></section>
